@@ -123,7 +123,12 @@ typedef struct __attribute__((packed)) _cfg_t {
 
 	struct __attribute__((packed)) {
 		u8 adv_interval_delay	: 4; // 0..15,  in 0.625 ms, a pseudo-random value in the range from 0 to X ms is added to a fixed advInterval so that advertising events change over time.
+#if (BOARD_TYPE == BOARD_LYWSD03MMC)
+		u8 clock_only			: 1; // permanently display of time and humidity
+		u8 reserved				: 1;
+#else
 		u8 reserved				: 2;
+#endif
 		u8 date_ddmm			: 1; // display mm:dd (MJWSD05MMC en)
 #if (BOARD_TYPE == BOARD_LYWSD02MMC)
 		u8 show_day_of_week		: 1; // display day of week (LYWSD02MMC)

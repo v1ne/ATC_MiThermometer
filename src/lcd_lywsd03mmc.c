@@ -535,6 +535,22 @@ void show_clock(void) {
 	display_buff[4] = display_numbers[hrs / 10 % 10];
 	display_buff[5] = 0;
 }
+
+__attribute__((noinline, optimize("-Os")))
+void show_clock_only(void) {
+	u32 tmp = wrk.utc_time_sec / 60;
+	u32 min = tmp % 60;
+	u32 hrs = tmp / 60 % 24;
+	show_battery_symbol(measured_data.battery_level <= 5);
+	show_small_number(measured_data.humi_x1, 1);
+	display_buff[2] = (hrs >= 20) ? 0x04 : 0; // "(   )"
+	display_buff[3] = display_numbers[min % 10];
+	display_buff[4] = display_numbers[min / 10];
+	if (hrs < 10)
+		display_buff[5] = display_numbers[hrs];
+	else
+		display_buff[5] = 0x08 | display_numbers[hrs - 10]; // 0x08: leading "1"
+}
 #endif // USE_DISPLAY_CLOCK
 
 #endif // BOARD_TYPE == BOARD_LYWSD03MMC

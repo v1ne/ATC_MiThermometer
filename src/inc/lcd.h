@@ -163,6 +163,12 @@ void show_reboot_screen(void);
 #define SHOW_SMILEY		1
 extern u8 display_buff[LCD_BUF_SIZE], display_cmp_buff[LCD_BUF_SIZE];
 void show_small_number(s16 number, bool percent); // -9 .. 99
+#if	USE_DISPLAY_CLOCK
+/* Show the HXMM in big, plus humidity in small digits
+ * Encode 24h clock as 00-19 hours, followed by 1A/1b/1C/1d for 20–23 hours.
+ */
+void show_clock_only(void);
+#endif
 
 #elif BOARD_TYPE == BOARD_CGDK2
 

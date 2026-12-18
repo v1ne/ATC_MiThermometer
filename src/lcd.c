@@ -91,6 +91,14 @@ void lcd(void) {
 			show_ble_symbol(_ble_con);
 			return;
 	}
+#if	(BOARD_TYPE == BOARD_LYWSD03MMC) && USE_DISPLAY_CLOCK
+	if (cfg.flg3.clock_only) {
+		lcd_flg.update_next_measure = 0; // Don't wait to update minute
+		show_clock_only();
+		show_ble_symbol(_ble_con);
+		return;
+	}
+#endif
 	if (show_ext && (lcd_flg.show_stage & 2)) { // show ext data
 		if (lcd_flg.show_stage & 1) { // stage blinking or show battery or clock
 			if (cfg.flg.show_batt_enabled
